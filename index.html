@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<title>Happy Diwali 2026 🪔</title>
+
+	<style>
+		*{
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body{
+			min-height: 100vh;
+			overflow-x: hidden;
+			background: radial-gradient(circle, #571900, #210009 75%);
+			font-family: Georgia, serif;
+			color: #ffe9a6;
+		}
+
+		.scene{
+			min-height: 100vh;
+			position: relative;
+			overflow: hidden;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			text-align: center;
+			padding: 85px 15px 35px;
+		}
+
+		/* LED LIGHT */
+
+		.led-line{
+			position: absolute;
+			top: 18px;
+			left: 0;
+			width: 100%;
+			display: flex;
+			justify-content: space-around;
+			z-index: 5;
+		}
+
+		.led{
+			width: 12px;
+			height: 12px;
+			background: var(--color);
+			border-radius: 50%;
+			box-shadow: 0 0 12px var(--color),
+						0 0 25px var(--color);
+			animation: blink .7s infinite alternate;
+		}
+
+		.led:nth-child(even) {
+			animation-delay: .4s;
+		}
+
+		@keyframes blink {
+			to {
+				opacity: .3;
+				transform: scale(.7);
+			}
+		}
+
+		/* HEADING */
+
+		h1{
+			font-size: clamp(34px, 7vw, 65px);
+			color: #ffdc69;
+			text-shadow: 0 0 15px orange, 0 0 35px red;
+			animation: headingGlow 2s infinite alternate;
+			z-index: 2;
+		}
+
+		h2{
+			font-size: clamp(20px, 4vw, 30px);
+			margin: 12px;
+			color: #fff1c4;
+			z-index: 2;
+		}
+
+		.year{
+			font-size: 30px;
+			letter-spacing: 10px;
+			color: gold;
+			text-shadow: 0 0 20px gold;
+			margin: 8px;
+		}
+
+		@keyframes headingGlow {
+			to{
+				text-shadow: 0 0 30px gold, 0 0 55px orange;
+			}
+		}
+
+		/* DIYA */
+
+		.diya-container{
+			display: flex;
+			justify-content: center;
+			gap: 35px;
+			margin: 35px 0;
+			z-index: 2;
+			flex-wrap: wrap;
+		}
+
+		.diya-wrap{
+			position: relative;
+			width: 115px;
+			height: 150px;
+			display: flex;
+			justify-content: center;
+			align-items: flex-end;
+		}
+
+		.diya-glow{
+			position: absolute;
+			bottom: 0;
+			width: 140px;
+			height: 100px;
+			background: rgba(255, 130, 0, .3);
+			filter: blur(30px);
+			border-radius: 50%;
+			animation: glow 2s infinite alternate;
+		}
+
+		@keyframes glow{
+			to{
+				opacity: 1;
+				transform: scale(1.3);
+			}
+		}
+
+		.flame{
+			position: absolute;
+			bottom: 83px;
+			width: 27px;
+			height: 58px;
+			background: linear-gradient(to top, #ff3000, #ff9900, #fff4a0);
+			border-radius: 50% 50% 45% 45%;
+			box-shadow: 0 0 20px orange;
+			transform-origin: bottom;
+			animation: flicker .2s infinite alternate;
+			z-index: 4;
+		}
+
+		@keyframes flicker{
+			to{
+				transform: rotate(6deg) scaleY(1.1);
+			}
+		}
+
+		.wick{
+			width: 5px;
+			height: 17px;
+			background: #302016;
+			z-index: 3;
+		}
+
+		.oil{
+			position: absolute;
+			bottom: 38px;
+			width: 85px;
+			height: 13px;
+			background: radial-gradient(ellipse, #ffe16a, #a83b00);
+			border-radius: 50%;
+			z-index: 2;
+		}
+
+		.bowl{
+			position: absolute;
+			bottom: 12px;
+			width: 110px;
+			height: 45px;
+			background: linear-gradient(#ffbd58, #b9440c, #702006);
+			border: 3px solid #ffbf64;
+			border-radius: 10% 10% 55% 55%;
+			box-shadow: 0 0 18px orange;
+			z-index: 2;
+		}
+
+		.rim{
+			position: absolute;
+			bottom: 49px;
+			width: 116px;
+			height: 18px;
+			background: linear-gradient(#ffdc8c, #a33b08);
+			border: 2px solid gold;
+			border-radius: 50%;
+			z-index: 3;
+		}
+
+		/* MESSAGE */
+
+		.intro{
+			font-size: 17px;
+			line-height: 1.8;
+			margin: 5px 0 25px;
+			color: #ffe8b0;
+			z-index: 2;
+		}
+
+		/* BUTTONs */
+
+		.buttons{
+			display: flex;
+			justify-content: center;
+			gap: 15px;
+			flex-wrap: wrap;
+			z-index: 5;
+			margin: 10px;
+		}
+
+		.btn{
+			padding: 13px 23px;
+			border: 2px solid gold;
+			border-radius: 30px;
+			background: linear-gradient(135deg, #ffbd32, #b73b00);
+			color: white;
+			font-size: 15px;
+			font-weight: bold;
+			cursor: pointer;
+			box-shadow: 0 0 15px #ff8c00;
+			transition: .3s;
+		}
+
+		.btn:hover{
+			transform: translateY(-5px) scale(1.05);
+			box-shadow: 0 0 30px gold;
+		}
+
+		/* WISH BOX */
+
+		.wish-box{
+			max-width: 480px;
+			width: 90%;
+			margin: 25px auto;
+			padding: 25px;
+			border: 2px solid gold;
+			border-radius: 18px;
+			background: rgba(80, 15, 0, .9);
+			box-shadow: 0 0 25px orange;
+			z-index: 5;
+			animation: appear .6s ease;
+		}
+
+		.wish-box .show{
+			display: block;
+		}
+
+		.wish-box h3{
+			color: #ffd85b;
+			font-size: 25px;
+			margin-bottom: 15px;
+		}
+
+		.wish-box p{
+			font-size: 17px;
+			line-height: 1.8;
+			color: #fff0c4;
+		}
+
+		@keyframes appear{
+			from{
+				opacity: 0;
+				transform: scale(.7);
+			}
+			to{
+				opacity: 1;
+				transform: scale(1);
+			}
+		}
+
+		/* FIREWORKS */
+
+		canvas{
+			position: fixed;
+			inset: 0;
+			pointer-events: none;
+			z-index: 4;
+		}
+
+		/*   FALLING STARS */
+
+		.star{
+			position: fixed;
+			top: -30px;
+			color: gold;
+			font-size: 20px;
+			pointer-events: none;
+			animation: falling linear infinite;
+			z-index: 1;
+		}
+
+		@keyframes falling {
+			to{
+				transform: translateY(110vh) rotate(720deg);
+			}
+		}
+
+		/* FOOTER */
+
+		footer{
+			margin-top: 25px;
+			color: #ffc76b;
+			font-size: 14px;
+			z-index: 2;
+		}
+
+		@media(max-width: 450px) {
+			.diya-container {
+				gap: 10px;
+			}
+
+			.diya-wrap{
+				transform: scale(.8);
+				margin: -12px;
+			}
+
+			.btn{
+				padding: 11px 16px;
+				font-size: 13px;
+			}
+
+			.intro{
+				font-size: 14px;
+			}
+		}
+
+
+	</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+
+	<canvas id="fireworks"></canvas>
+
+	<div class="led-line" id="ledLine"></div>
+
+	<h1>🪔 Happy Diwali 🪔</h1>
+
+	<h2>✨ शुभ दीपावली! ✨</h2>
+
+	<div class="year">2026</div>
+
+	<p class="intro">
+		<i>May Your Life Shine As Bright As These Beautiful Lights!<br>
+		Let's Celebrate The Festival Of Happiness And Love. ❤️</i>
+	</p>
+
+	<!-- DIYAS-->
+
+	<div class="diya-container">
+
+		<div class="diya-wrap">
+			<div class="diya-glow"></div>
+			<div class="flame"></div>
+			<div class="wick"></div>
+			<div class="oil"></div>
+			<div class="rim"></div>
+			<div class="bowl"></div>	
+		</div>
+
+		<div class="diya-wrap">
+			<div class="diya-glow"></div>
+			<div class="flame"></div>
+			<div class="wick"></div>
+			<div class="oil"></div>
+			<div class="rim"></div>
+			<div class="bowl"></div>
+		</div>
+
+		<div class="diya-wrap">
+			<div class="diya-glow"></div>
+			<div class="flame"></div>
+			<div class="wick"></div>
+			<div class="oil"></div>
+			<div class="rim"></div>
+			<div class="bowl"></div>
+		</div>
+
+	</div>
+
+	<!-- BUTTONS-->
+
+<div class="buttons">
+
+
+	<button class="btn" onclick="Celebrate()">
+		🎆 Celebrate Diwali 
+	</button>
+
+	<button class="btn" onclick="showWish()">
+		💌 Surprise Wishes
+	</button>
+
+	<button class="btn" onclick="skyFireworks()">
+		🎇 Light Up The Sky
+	</button>
+
+	
+</div>
+
+
+<!-- WISH BOX-->
+
+<div class="wish-box" id="wishBox">
+
+	<h3 id="wishTitle">✨ Special Diwali Wishes ✨</h3>
+
+	<p id="wishText"></p>
+
+	<button class="btn" onclick="showWish()"
+	style="margin-top: 18px">
+		💝 Another Wish
+	</button>
+	
+</div>
+
+<footer>
+	Made With ❤️ & Lots Of Festival Lights
+	<br><br>
+	Happy Diwali 2026!
+</footer>
+
+	
+</div>
+
+<script>
+
+/* LED LIGHTS */
+
+const ledLine = document.getElementById("ledLine");
+
+
+const colors = [
+	"#ff0000",
+	"#00ff00",
+	"#00ccff",
+	"#ffff00",
+	"#ff00ff",
+	"#ff8800"
+];
+
+for (let i = 0; i < 35; i++) {
+
+	const led = document.createElement("div");
+
+	led.className = "led";
+
+	led.style.setProperty(
+		"--color",
+		colors[i % colors.length]
+	);
+
+	ledLine.appendChild(led);
+}
+
+/* WISHES */
+
+const wishes = [
+
+	{
+		title: "🪔 Happy Diwali!",
+		text: "May This Diwali Bring Happiness, Good Health, Peace And Endless Success Into Your Life. Keep Smiling And Keep Shining!"
+	},
+
+	{
+		title: "✨ शुभ दीपावली!",
+		text: "दीपों की रोशनी आपके जीवन में खुशियाँ, सुख, शांति और समृद्धि लेकर आए। आपका हर सपना पूरा हो | ❤️"
+	},
+
+	{
+		title: "💝 Spread Happiness!",
+		text: "May Your Home Be Filled With Laughter, Your Heart With Love And Your Life With Beautiful Memories. Have A Wonderful Diwali! "
+	},
+
+	{
+		title: "🌸 Festival Of Lights!",
+		text: "Let Every Diya Remove Darkness And Bring New Hopes, New Dreams And New Beginnings Into Your Life. "
+	},
+
+	{
+		title: "🎆 Special Wishes!",
+		text: "May Your Troubles Disappear Like Darkness And Your Happiness Shine Brighter Than A Thousand Diyas. Happy Diwali 2026!"
+	}
+
+];
+
+let wishIndex = -1;
+
+function showWish() {
+
+	wishIndex = (wishIndex + 1) % wishes.length;
+
+	document.getElementById("wishTitle").innerText = 
+		wishes[wishIndex].title;
+
+	document.getElementById("wishText").innerText = 
+		wishes[wishIndex].text;
+
+	document.getElementById("wishBox").classList.add("show");
+
+	burst(innerWidth / 2, innerHeight / 2);
+
+	document.getElementById("wishBox").scrollIntoView({
+		behavior: "smooth",
+		block: "nearest"
+	});
+
+}
+
+
+/* FIREWORKS ENGINE */
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+	canvas.width = innerWidth;
+	canvas.height = innerHeight;
+}
+
+resize();
+
+window.addEventListener("resize", resize);
+
+let particles = [];
+
+function burst(x, y) {
+
+	const colors = [
+		"#ff3333",
+		"#ffcc00",
+		"#00ffcc",
+		"#ff00ff",
+		"#ffffff",
+		"#ff8800"
+	];
+
+	const color = colors[
+		Math.floor(Math.random() * colors.length)
+	];
+
+	for (let i = 0; i < 90; i++) {
+
+		const angle = Math.random() * Math.PI * 2;
+
+		const speed = Math.random() * 5 + 1;
+
+		particles.push({
+
+			x: x,
+			y: y,
+
+			vx: Math.cos(angle) * speed,
+			vy: Math.sin(angle) * speed,
+
+			life: 80,
+			color: color
+
+		});
+	}
+}
+
+
+function animate() {
+
+	ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+	particles.forEach((p, i) => {
+		p.x += p.vx;
+		p.y += p.vy;
+
+
+		p.vy += .035;
+
+		p.life--;
+
+		ctx.beginPath();
+
+		ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+
+		ctx.fillStyle = p.color;
+
+		ctx.globalAlpha = Math.max(0, p.life / 80);
+
+		ctx.fill();
+
+		ctx.globalAlpha = 1;
+
+		if (p.life <= 0) {
+			particles.splice(i, 1);
+		}
+
+	});
+	
+	requestAnimationFrame(animate);
+}
+
+animate();
+
+/* celebrate button */
+
+function celebrate() {
+
+	const count = 8;
+
+	for (let i = 0; i < count; i++) {
+
+		setTimeout(() => {
+
+			burst(
+				Math.random() * canvas.width,
+				Math.random() * canvas.height * .65
+			);
+
+		}, i * 300);
+
+	}
+
+	document.getElementById("wishTitle").innerText = 
+		"🎆 Happy Diwali! 🎆";
+
+	document.getElementById("wishText").innerText = 
+		"Let The Celebration Being! May Your Life Sparkle With Joy, Love And Prosperity!";
+
+	document.getElementById("wishBox").classList.add("show");
+}
+
+/* LIGHT UP THE SKY BUTTON */
+
+
+function skyFireworks() {
+
+	for (let i = 0; i < 18; i++) {
+
+		setTimeout(() => {
+
+			burst(
+				30 + Math.random() * (canvas.width - 60),
+				40 + Math.random() * (canvas.height * .55)
+			);
+
+		}, i * 180);
+	}
+}
+
+/* AUTOMATIC SMALL FIREWORKS */
+
+
+setInterval(() => {
+
+	if (Math.random() > .5) {
+
+		burst(
+			Math.random() * canvas.width,
+			Math.random() * canvas.height * .4
+		);
+
+	}
+
+}, 1600);
+
+
+/* FLOATING GOLDEN STARS */ 
+
+for (let i = 0; i < 25; i++) {
+
+	const star = document.createElement("div");
+
+	star.className = "star";
+
+	star.innerHTML = "⭐";
+
+	star.style.left = Math.random() * 100 + "%";
+
+	star.style.animationDuration = 
+		(5 + Math.random() * 7) + "s";
+
+	star.style.animationDelay = 
+		Math.random() * 5 + "s";
+
+	document.body.appendChild(star);
+}
+
+</script>
+
+</body>
+</html>
